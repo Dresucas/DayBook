@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { DayCell } from './components/DayCell/DayCell';
 import { YearOverview } from './components/YearOverview/YearOverview';
+import { BeautifulThingsView } from './components/BeautifulThingsView/BeautifulThingsView';
 import { useJournalStorage } from './hooks/useJournalStorage';
 import { getMonthDays, getRollingYearMonths } from './utils/journalUtils';
 import styles from './App.module.css';
@@ -10,6 +11,8 @@ const MONTH_NAMES = [
   'January', 'February', 'March', 'April', 'May', 'June',
   'July', 'August', 'September', 'October', 'November', 'December',
 ];
+
+type ViewMode = 'month' | 'year' | 'anthology';
 
 export function App() {
   const rollingMonths = useMemo(() => getRollingYearMonths(), []);
@@ -20,12 +23,19 @@ export function App() {
     year: firstSlot.year,
     month: firstSlot.month,
   });
-  const [isUnzoomed, setIsUnzoomed] = useState(false);
-  const { entries, updateDayBullets } = useJournalStorage();
+  const [viewMode, setViewMode] = useState<ViewMode>('month');
+  const { entries, updateDayEntry } = useJournalStorage();
 
   const days = useMemo(
     () => getMonthDays(cursor.year, cursor.month),
     [cursor.year, cursor.month]
+  );
+
+  const sundayCount = useMemo(
+    () =>
+      Object.values(entries).filter((e) => Boolean(e.beautifulThing?.trim()))
+        .length,
+    [entries]
   );
 
   const isAtStart =
@@ -53,7 +63,13 @@ export function App() {
 
   const handleSelectMonthFromOverview = (year: number, month: number) => {
     setCursor({ year, month });
-    setIsUnzoomed(false);
+    setViewMode('month');
+  };
+
+  const handleJumpToDate = (isoDate: string) => {
+    const [y, m] = isoDate.split('-').map(Number);
+    setCursor({ year: y, month: m - 1 });
+    setViewMode('month');
   };
 
   return (
@@ -62,18 +78,24 @@ export function App() {
         <header className={styles.topBar}>
           <button
             type="button"
-            onClick={() => setIsUnzoomed((prev) => !prev)}
+            onClick={() =>
+              setViewMode((prev) => (prev === 'year' ? 'month' : 'year'))
+            }
             className={styles.titleToggle}
             title={
-              isUnzoomed
+              viewMode === 'year'
                 ? 'Return to month view'
                 : `Zoom out (${firstSlot.shortLabel} – ${lastSlot.shortLabel})`
             }
           >
-            {isUnzoomed ? (
+            {viewMode === 'year' ? (
               <h1 className={styles.monthTitle}>
                 {firstSlot.shortLabel}{' '}
                 <span className={styles.yearText}>— {lastSlot.shortLabel}</span>
+              </h1>
+            ) : viewMode === 'anthology' ? (
+              <h1 className={styles.monthTitle}>
+                Beautiful Things <span className={styles.yearText}>2027</span>
               </h1>
             ) : (
               <h1 className={styles.monthTitle}>
@@ -83,38 +105,64 @@ export function App() {
             )}
           </button>
 
-          {!isUnzoomed && (
-            <nav className={styles.monthNav} aria-label="Month navigation">
-              <button
-                type="button"
-                onClick={handlePrevMonth}
-                disabled={isAtStart}
-                className={styles.navBtn}
-                aria-label="Previous month"
-              >
-                <ChevronLeft size={16} strokeWidth={1.75} />
-              </button>
-              <button
-                type="button"
-                onClick={handleNextMonth}
-                disabled={isAtEnd}
-                className={styles.navBtn}
-                aria-label="Next month"
-              >
-                <ChevronRight size={16} strokeWidth={1.75} />
-              </button>
-            </nav>
-          )}
+          <nav className={styles.monthNav} aria-label="Journal controls">
+            <button
+              type="button"
+              onClick={() =>
+                setViewMode((prev) =>
+                  prev === 'anthology' ? 'month' : 'anthology'
+                )
+              }
+              className={`${styles.anthologyBtn} ${
+                viewMode === 'anthology' ? styles.anthologyBtnActive : ''
+              }`}
+              title="Read all Sunday reflections"
+            >
+              ✦ Sundays{sundayCount > 0 ? ` (${sundayCount})` : ''}
+            </button>
+
+            {viewMode === 'month' && (
+              <>
+                <button
+                  type="button"
+                  onClick={handlePrevMonth}
+                  disabled={isAtStart}
+                  className={styles.navBtn}
+                  aria-label="Previous month"
+                >
+                  <ChevronLeft size={16} strokeWidth={1.75} />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleNextMonth}
+                  disabled={isAtEnd}
+                  className={styles.navBtn}
+                  aria-label="Next month"
+                >
+                  <ChevronRight size={16} strokeWidth={1.75} />
+                </button>
+              </>
+            )}
+          </nav>
         </header>
 
-        {isUnzoomed ? (
+        {viewMode === 'year' && (
           <YearOverview
             entries={entries}
             activeYear={cursor.year}
             activeMonth={cursor.month}
             onSelectMonth={handleSelectMonthFromOverview}
           />
-        ) : (
+        )}
+
+        {viewMode === 'anthology' && (
+          <BeautifulThingsView
+            entries={entries}
+            onJumpToDate={handleJumpToDate}
+          />
+        )}
+
+        {viewMode === 'month' && (
           <section
             key={`${cursor.year}-${cursor.month}`}
             className={styles.grid}
@@ -124,8 +172,8 @@ export function App() {
               <DayCell
                 key={day.isoDate}
                 day={day}
-                bullets={entries[day.isoDate] ?? []}
-                onChange={updateDayBullets}
+                entry={entries[day.isoDate]}
+                onChange={updateDayEntry}
               />
             ))}
           </section>

@@ -3,7 +3,7 @@
   border-right: 1px solid var(--glass-border);
   border-bottom: 1px solid var(--glass-border);
   border-radius: 0;
-  padding: 9px 12px;
+  padding: 8px 11px;
   min-height: 0;
   height: 100%;
   display: flex;
@@ -44,26 +44,30 @@
   align-items: baseline;
   justify-content: space-between;
   padding-bottom: 4px;
-  margin-bottom: 5px;
+  margin-bottom: 4px;
   border-bottom: 1px solid rgba(226, 198, 152, 0.08);
   flex-shrink: 0;
 }
 
 .dateHeading {
   font-family: var(--font-serif);
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   font-weight: 400;
   letter-spacing: 0.01em;
   color: var(--ink-primary);
 }
 
-.today .dateHeading {
+.today .dateHeading,
+.sunday .weekday {
   color: var(--accent-brass);
+}
+
+.today .dateHeading {
   font-style: italic;
 }
 
 .weekday {
-  font-size: 0.64rem;
+  font-size: 0.63rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-secondary);
@@ -88,8 +92,8 @@
 .dot {
   color: var(--accent-brass);
   opacity: 0.8;
-  font-size: 0.8rem;
-  line-height: 1.32;
+  font-size: 0.78rem;
+  line-height: 1.3;
   user-select: none;
 }
 
@@ -100,8 +104,8 @@
   outline: none;
   color: var(--ink-primary);
   font-family: var(--font-sans);
-  font-size: 0.77rem;
-  line-height: 1.32;
+  font-size: 0.75rem;
+  line-height: 1.3;
 }
 
 .bulletInput::placeholder {
@@ -111,14 +115,54 @@
 .emptyHint {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   color: var(--ink-muted);
   opacity: 0;
   transition: opacity 0.2s ease;
   pointer-events: none;
   margin-top: 1px;
+  flex: 1;
 }
 
 .cell:hover .emptyHint {
   opacity: 1;
+}
+
+/* Sunday Weekly Reflection Footer */
+.sundayBox {
+  margin-top: auto;
+  padding-top: 5px;
+  border-top: 1px dashed rgba(212, 175, 122, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex-shrink: 0;
+  cursor: text;
+}
+
+.sundayLabel {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.67rem;
+  letter-spacing: 0.02em;
+  color: var(--accent-brass);
+  opacity: 0.85;
+  user-select: none;
+}
+
+.sundayInput {
+  width: 100%;
+  resize: none;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.75rem;
+  line-height: 1.28;
+  color: rgba(244, 232, 210, 0.92);
+}
+
+.sundayInput::placeholder {
+  color: rgba(212, 175, 122, 0.28);
 }

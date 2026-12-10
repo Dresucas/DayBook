@@ -136,3 +136,27 @@
     overflow: visible;
   }
 }
+.anthologyBtn {
+  appearance: none;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.anthologyBtn:hover,
+.anthologyBtnActive {
+  background: rgba(212, 175, 122, 0.12);
+  border-color: var(--glass-border-focus);
+  color: var(--accent-brass);
+}

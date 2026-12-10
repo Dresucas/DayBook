@@ -25,6 +25,12 @@ export const YearOverview: React.FC<YearOverviewProps> = ({
     return styles.level3;
   };
 
+  const getDayScore = (isoDate: string) => {
+    const entry = entries[isoDate];
+    if (!entry) return 0;
+    return entry.bullets.length + (entry.beautifulThing?.trim() ? 1 : 0);
+  };
+
   return (
     <section
       className={styles.yearGrid}
@@ -36,7 +42,7 @@ export const YearOverview: React.FC<YearOverviewProps> = ({
           slot.year === activeYear && slot.month === activeMonth;
 
         const loggedDaysCount = days.filter(
-          (d) => (entries[d.isoDate]?.length ?? 0) > 0
+          (d) => getDayScore(d.isoDate) > 0
         ).length;
 
         return (
@@ -57,7 +63,7 @@ export const YearOverview: React.FC<YearOverviewProps> = ({
 
             <div className={styles.miniMatrix} aria-hidden="true">
               {days.map((day) => {
-                const count = entries[day.isoDate]?.length ?? 0;
+                const count = getDayScore(day.isoDate);
                 return (
                   <span
                     key={day.isoDate}
