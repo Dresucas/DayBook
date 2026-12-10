@@ -1,0 +1,46 @@
+:root {
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Newsreader', Georgia, serif;
+
+  /* Minimal Dark Palette: Deep Obsidian, Smoked Glass & Antique Brass */
+  --bg-canvas: #080808;
+  --glass-surface: rgba(20, 18, 16, 0.72);
+  --glass-surface-hover: rgba(28, 25, 22, 0.82);
+  --glass-border: rgba(226, 198, 152, 0.11);
+  --glass-border-focus: rgba(226, 198, 152, 0.28);
+
+  --ink-primary: rgba(244, 236, 224, 0.92);
+  --ink-secondary: rgba(214, 196, 168, 0.56);
+  --ink-muted: rgba(214, 196, 168, 0.3);
+  --accent-brass: #d4af7a;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  font-family: var(--font-sans);
+  color: var(--ink-primary);
+  background-color: var(--bg-canvas);
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 122, 0.22);
+  border-radius: 4px;
+}

@@ -1,0 +1,124 @@
+.cell {
+  background: transparent;
+  border-right: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+  border-radius: 0;
+  padding: 9px 12px;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  cursor: text;
+  outline: none;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.cell:hover {
+  background: rgba(255, 248, 236, 0.025);
+}
+
+.cell.frosted {
+  background: rgba(255, 248, 236, 0.032);
+}
+
+.cell.editing {
+  background: rgba(255, 248, 236, 0.055);
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 122, 0.32);
+}
+
+.today {
+  background: rgba(212, 175, 122, 0.045);
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 122, 0.24);
+}
+
+.today.editing {
+  background: rgba(212, 175, 122, 0.075);
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 122, 0.48);
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 4px;
+  margin-bottom: 5px;
+  border-bottom: 1px solid rgba(226, 198, 152, 0.08);
+  flex-shrink: 0;
+}
+
+.dateHeading {
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--ink-primary);
+}
+
+.today .dateHeading {
+  color: var(--accent-brass);
+  font-style: italic;
+}
+
+.weekday {
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.bulletList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  min-height: 0;
+  flex: 1;
+}
+
+.bulletRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.dot {
+  color: var(--accent-brass);
+  opacity: 0.8;
+  font-size: 0.8rem;
+  line-height: 1.32;
+  user-select: none;
+}
+
+.bulletInput {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 0.77rem;
+  line-height: 1.32;
+}
+
+.bulletInput::placeholder {
+  color: var(--ink-muted);
+}
+
+.emptyHint {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+  margin-top: 1px;
+}
+
+.cell:hover .emptyHint {
+  opacity: 1;
+}

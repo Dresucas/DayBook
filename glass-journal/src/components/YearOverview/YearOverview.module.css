@@ -1,0 +1,132 @@
+.yearGrid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--glass-border);
+  border-left: 1px solid var(--glass-border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(16, 11, 8, 0.18);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  animation: zoomOutReveal 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes zoomOutReveal {
+  from {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.monthCard {
+  appearance: none;
+  border: none;
+  border-right: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+  background: transparent;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink-primary);
+  transition:
+    background-color 0.2s ease,
+    backdrop-filter 0.2s ease;
+}
+
+.monthCard:hover {
+  background: rgba(28, 20, 14, 0.48);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.monthCard.hasActivity {
+  background: rgba(22, 16, 11, 0.34);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.activeCard {
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 122, 0.45);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.monthLabel {
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  font-weight: 400;
+  color: var(--ink-primary);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
+}
+
+.statLabel {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.78rem;
+  color: var(--accent-brass);
+  letter-spacing: 0.02em;
+}
+
+.miniMatrix {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  width: 100%;
+  max-width: 220px;
+  margin: auto 0;
+}
+
+.daySquare {
+  aspect-ratio: 1 / 1;
+  border-radius: 3px;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.level0 {
+  background: rgba(226, 198, 152, 0.07);
+  border: 1px solid rgba(226, 198, 152, 0.09);
+}
+
+.level1 {
+  background: rgba(212, 175, 122, 0.38);
+  border: 1px solid rgba(212, 175, 122, 0.48);
+}
+
+.level2 {
+  background: rgba(212, 175, 122, 0.68);
+  border: 1px solid rgba(212, 175, 122, 0.78);
+}
+
+.level3 {
+  background: rgba(244, 224, 186, 0.92);
+  border: 1px solid rgba(255, 245, 224, 0.9);
+}
+
+.todaySquare {
+  outline: 1.5px solid rgba(244, 235, 220, 0.85);
+  outline-offset: 1px;
+}
+
+@media (max-width: 900px) {
+  .yearGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    grid-auto-rows: minmax(130px, auto);
+  }
+}
