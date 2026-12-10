@@ -215,7 +215,7 @@ export const DayCell: React.FC<DayCellProps> = ({ day, entry, onChange }) => {
             beautifulRef.current?.focus();
           }}
         >
-          <span className={styles.sundayLabel}>✦ One beautiful thing this week</span>
+          <span className={styles.sundayLabel}>✦ One beautiful thing</span>
           <textarea
             ref={beautifulRef}
             rows={2}
